@@ -21,9 +21,7 @@ jobs:
           rm -rf extracted
           rm -f AI_Photo_Editor_Android_Starter.zip
 
-      - name: Keep APK build manual
-        run: |
-          cat > .github/workflows/build.yml <<'EOF'
+      
           name: Build Android APK
           on:
             workflow_dispatch:
