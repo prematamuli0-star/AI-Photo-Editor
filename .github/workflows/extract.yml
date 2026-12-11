@@ -10,16 +10,25 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Extract project ZIP
         run: |
           unzip -o AI_Photo_Editor_Android_Starter.zip -d extracted
+
+          # Remove bundled workflows to avoid workflow permission errors
+          rm -rf extracted/AiPhotoEditor/.github
+
+          # Copy Android project files
           cp -a extracted/AiPhotoEditor/. .
+
+          # Remove temporary files
           rm -rf extracted
           rm -f AI_Photo_Editor_Android_Starter.zip
 
@@ -27,7 +36,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
+
           git commit -m "Extract Android project source" || echo "Nothing to commit"
+
           git pull --rebase origin main
           git push
